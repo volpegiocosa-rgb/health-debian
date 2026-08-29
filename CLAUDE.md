@@ -8,6 +8,9 @@ Ho bisogno di un app che grafici lo stato del miniserver (tipo Prestazioni di Ge
 - velocità scambio LAN
 - velocità scambio WiFi
 - spazio HDD libero su totale (partizione in uso)
+- load average (1/5/15 min)
+- swap usato su totale
+- uptime del sistema
 
 ## Linguaggio di programmazione
 - a scelta fra python, php, HTML/CSS/JS
@@ -34,5 +37,6 @@ repository: https://github.com/volpegiocosa-rgb/health-debian.git
   - `app/server.py` — route Flask (`/`, `/api/stats`)
   - `app/metrics.py` — funzioni di raccolta metriche
   - `app/static/` — dashboard (`index.html`, `style.css`, `app.js`, `chart.min.js`)
-  - `health_monitor` — script di avvio (crea/usa `.venv`, installa `requirements.txt`, lancia il server)
-- **Avvio**: `./health_monitor`
+  - `health_monitor` — script di avvio (crea/usa `.venv`, installa `requirements.txt`, lancia il server, apre il browser)
+  - `health-monitor.desktop` — launcher XFCE (menu Applicazioni o doppio click da Thunar), pensato per l'uso diretto sul miniserver desktop
+- **Avvio**: `./health_monitor` da terminale, oppure `health-monitor.desktop` da XFCE (percorsi assoluti al progetto, da aggiornare se la cartella viene spostata)

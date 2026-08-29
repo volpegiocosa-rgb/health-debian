@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Health Debian Monitor
+Comment=Dashboard di monitoraggio del miniserver (RAM, CPU, temperatura, rete, disco)
+Exec=/home/matteo/Documenti/progetti/utility/health-debian/health_monitor
+Path=/home/matteo/Documenti/progetti/utility/health-debian
+Icon=utilities-system-monitor
+Terminal=true
+Categories=System;Monitor;

@@ -81,3 +81,12 @@ canvas {
   width: 100% !important;
   height: 100% !important;
 }
+
+.stat-only {
+  align-items: center;
+  justify-content: center;
+}
+
+.value.big {
+  font-size: 2rem;
+}

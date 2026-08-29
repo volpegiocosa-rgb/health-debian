@@ -45,6 +45,13 @@ function pushValue(chart, value, dynamicMax) {
   chart.update("none");
 }
 
+function formatUptime(seconds) {
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  return `${days}g ${hours}h ${minutes}m`;
+}
+
 function formatBytesPerSec(bytesPerSec) {
   if (bytesPerSec >= 1024 * 1024) {
     return (bytesPerSec / (1024 * 1024)).toFixed(2) + " MB/s";
@@ -62,9 +69,12 @@ const charts = {
   lan: makeChart("lan-chart", "#63b3ed", 1),
   wifi: makeChart("wifi-chart", "#b794f4", 1),
   disk: makeChart("disk-chart", "#48bb78", 100),
+  load: makeChart("load-chart", "#ed64a6", 4),
+  swap: makeChart("swap-chart", "#a0aec0", 100),
 };
 
 const maxOfArray = (arr) => Math.max(...arr) * 1.2;
+let loadMaxSet = false;
 
 async function poll() {
   let stats;
@@ -98,6 +108,23 @@ async function poll() {
   document.getElementById("disk-value").textContent =
     `${stats.disk.used_gb} / ${stats.disk.total_gb} GB (${stats.disk.percent}%)`;
   pushValue(charts.disk, stats.disk.percent);
+
+  if (!loadMaxSet) {
+    charts.load.options.scales.y.max = Math.max(stats.cpu_count, 1);
+    loadMaxSet = true;
+  }
+  document.getElementById("load-value").textContent =
+    `${stats.load.load1} / ${stats.load.load5} / ${stats.load.load15}`;
+  pushValue(charts.load, stats.load.load1);
+
+  document.getElementById("swap-value").textContent =
+    stats.swap.total_gb > 0
+      ? `${stats.swap.used_gb} / ${stats.swap.total_gb} GB (${stats.swap.percent}%)`
+      : "non attivo";
+  pushValue(charts.swap, stats.swap.percent);
+
+  document.getElementById("uptime-value").textContent =
+    formatUptime(stats.uptime_seconds);
 }
 
 function tickClock() {

@@ -3,6 +3,7 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV="$DIR/.venv"
+URL="http://127.0.0.1:5000"
 
 if [ ! -d "$VENV" ]; then
   echo "Creo l'ambiente virtuale in .venv..."
@@ -11,5 +12,16 @@ if [ ! -d "$VENV" ]; then
   "$VENV/bin/pip" install -r "$DIR/requirements.txt"
 fi
 
-echo "Avvio health-debian su http://127.0.0.1:5000"
-exec "$VENV/bin/python" "$DIR/app/server.py"
+echo "Avvio health-debian su $URL (Ctrl+C per fermare)"
+"$VENV/bin/python" "$DIR/app/server.py" &
+SERVER_PID=$!
+trap 'kill "$SERVER_PID" 2>/dev/null' EXIT INT TERM
+
+# attende che il server sia pronto, poi apre il browser predefinito
+for _ in $(seq 1 20); do
+  curl -s -o /dev/null "$URL" && break
+  sleep 0.3
+done
+command -v xdg-open >/dev/null 2>&1 && xdg-open "$URL" >/dev/null 2>&1 &
+
+wait "$SERVER_PID"

@@ -87,11 +87,37 @@ def get_disk_usage():
     }
 
 
+def get_load_avg():
+    load1, load5, load15 = psutil.getloadavg()
+    return {
+        "load1": round(load1, 2),
+        "load5": round(load5, 2),
+        "load15": round(load15, 2),
+    }
+
+
+def get_swap():
+    sm = psutil.swap_memory()
+    return {
+        "used_gb": round(sm.used / 2**30, 2),
+        "total_gb": round(sm.total / 2**30, 2),
+        "percent": sm.percent,
+    }
+
+
+def get_uptime_seconds():
+    return time.time() - psutil.boot_time()
+
+
 def get_all_stats():
     return {
         "ram": get_ram(),
         "cpu_percent": get_cpu_percent(),
+        "cpu_count": psutil.cpu_count(logical=True),
         "cpu_temp": get_cpu_temp(),
         "net": get_net_rates(),
         "disk": get_disk_usage(),
+        "load": get_load_avg(),
+        "swap": get_swap(),
+        "uptime_seconds": round(get_uptime_seconds()),
     }
