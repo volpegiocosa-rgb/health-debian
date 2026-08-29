@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Debian - Monitor Miniserver</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Health Debian</h1>
+  <span id="clock"></span>
+</header>
+
+<main class="grid">
+  <section class="card">
+    <div class="card-header">
+      <h2>RAM</h2>
+      <span id="ram-value" class="value">-</span>
+    </div>
+    <canvas id="ram-chart"></canvas>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>CPU</h2>
+      <span id="cpu-value" class="value">-</span>
+    </div>
+    <canvas id="cpu-chart"></canvas>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Temperatura CPU</h2>
+      <span id="temp-value" class="value">-</span>
+    </div>
+    <canvas id="temp-chart"></canvas>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>LAN (enp1s0)</h2>
+      <span id="lan-value" class="value">-</span>
+    </div>
+    <canvas id="lan-chart"></canvas>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>WiFi (wlo1)</h2>
+      <span id="wifi-value" class="value">-</span>
+    </div>
+    <canvas id="wifi-chart"></canvas>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Disco (/)</h2>
+      <span id="disk-value" class="value">-</span>
+    </div>
+    <canvas id="disk-chart"></canvas>
+  </section>
+</main>
+
+<script src="chart.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

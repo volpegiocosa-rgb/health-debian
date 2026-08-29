@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV="$DIR/.venv"
+
+if [ ! -d "$VENV" ]; then
+  echo "Creo l'ambiente virtuale in .venv..."
+  python3 -m venv "$VENV"
+  "$VENV/bin/pip" install --upgrade pip >/dev/null
+  "$VENV/bin/pip" install -r "$DIR/requirements.txt"
+fi
+
+echo "Avvio health-debian su http://127.0.0.1:5000"
+exec "$VENV/bin/python" "$DIR/app/server.py"
